@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức - BMF News</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --bwf-red: #da291c; --bwf-dark: #212529; }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .logo-box { background-color: var(--bwf-dark); padding: 8px 15px; border-radius: 8px; border-bottom: 3px solid var(--bwf-red); text-decoration: none; }
+        .nav-link { font-weight: 700; text-transform: uppercase; font-size: 0.9rem; }
+        .nav-link:hover, .nav-link.active { color: var(--bwf-red) !important; }
+        
+        /* News Specific Styles */
+        .news-hero { height: 350px; object-fit: cover; border-radius: 8px; }
+        .news-item { transition: 0.3s; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+        .news-item:hover { transform: translateY(-3px); }
+        .sidebar-title { border-bottom: 2px solid var(--bwf-red); padding-bottom: 10px; margin-bottom: 20px; font-weight: bold; }
+        
+        /* Dropdown style fix */
+        .remove-arrow::after { display: none !important; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-2">
+        <div class="container-fluid px-3"> 
+            <a class="navbar-brand d-flex align-items-center logo-box ms-lg-3" href="index.html">
+                <div class="me-2">
+                    <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#da291c" />
+                        <circle cx="50" cy="50" r="44" stroke="white" stroke-width="2"/>
+                        <g transform="rotate(-45, 50, 50)">
+                            <path d="M42 65 C42 70 58 70 58 65 L56 55 L44 55 Z" fill="white"/>
+                            <path d="M44 55 L35 25 L48 35 L50 20 L52 35 L65 25 L56 55 Z" fill="white"/>
+                        </g>
+                        <path d="M10 60 L30 65" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M5 50 L25 50" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+                
+                <div style="line-height: 1;">
+                    <span class="d-block" style="font-family: Arial, sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; color: white; font-style: italic;">
+                        BMF<span style="color: #da291c;">NEWS</span>
+                    </span>
+                    <span class="d-block text-uppercase fw-bold" style="font-size: 0.6rem; letter-spacing: 2px; color: #adb5bd; margin-top: 2px;">
+                        Badminton World
+                    </span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="tintuc.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="giaidau.html">Giải Đấu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="xephang.html">Rankings</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0" id="auth-container">
+                        <div class="d-flex gap-2">
+                            <a href="login.html" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">Đăng Nhập</a>
+                            <a href="register.html" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold">Đăng Ký</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 mb-5 text-white shadow">
+                    <img src="picture/sauphauthuat.png" class="card-img news-hero" alt="Hero News" style="filter: brightness(0.6);">
+                    <div class="card-img-overlay d-flex flex-column justify-content-end p-4">
+                        <span class="badge bg-danger mb-2" style="width: fit-content;">QUỐC TẾ</span>
+                        <h2 class="fw-bold">Viktor Axelsen trở lại đầy mạnh mẽ sau phẫu thuật</h2>
+                        <p class="mb-0">Tổng kết mùa giải bội thu của tay vợt người Đan Mạch sau chức vô địch World Tour Finals.</p>
+                    </div>
+                </div>
+
+                <h4 class="sidebar-title">Mới Cập Nhật</h4>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm news-item">
+                            <img src="picture/seagames.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <small class="text-danger fw-bold">TRONG NƯỚC</small>
+                                <h5 class="fw-bold mt-1">Đội tuyển Việt Nam chốt danh sách dự SEA Games</h5>
+                                <p class="text-muted small">Nguyễn Thùy Linh và Lê Đức Phát lĩnh ấn tiên phong...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm news-item">
+                            <img src="picture/yonex.png" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <small class="text-primary fw-bold">DỤNG CỤ</small>
+                                <h5 class="fw-bold mt-1">Review giày Yonex Power Cushion 2026</h5>
+                                <p class="text-muted small">Công nghệ đế mới giúp tăng khả năng bật nhảy lên 15%.</p>
+                            </div>
+                        </div>
+                    </div>
+                      <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm news-item">
+                            <img src="picture/momota.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <small class="text-warning fw-bold text-dark">PHỎNG VẤN</small>
+                                <h5 class="fw-bold mt-1">Momota: "Tôi chưa từng nghĩ đến việc giải nghệ"</h5>
+                                <p class="text-muted small">Chia sẻ độc quyền về kế hoạch trở lại top 10.</p>
+                            </div>
+                        </div>
+                    </div>
+                      <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm news-item">
+                            <img src="picture/Ai.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <small class="text-danger fw-bold">LUẬT THI ĐẤU</small>
+                                <h5 class="fw-bold mt-1">BWF thay đổi luật giao cầu từ năm 2026?</h5>
+                                <p class="text-muted small">Thử nghiệm hệ thống AI bắt lỗi giao cầu cao tay.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <h4 class="sidebar-title">Những WebPage Chủ Đề Hot</h4>
+                <div class="list-group mb-4">
+                    <a href="https://bwfbadminton.com/news/" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        World Tour Finals 2025 <span class="badge bg-danger rounded-pill">14</span>
+                    </a>
+                    <a href="http://www.caulongvietnam.vn/TinTuc.aspx" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        Cầu lông Việt Nam <span class="badge bg-secondary rounded-pill">8</span>
+                    </a>
+                    <a href="https://shopvnb.com/top-10-cay-vot-cau-long-tot-nhat-hien-nay.html" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        Review Vợt <span class="badge bg-secondary rounded-pill">5</span>
+                    </a>
+                </div>
+
+                <div class="bg-light p-4 rounded text-center border">
+                    <h5 class="fw-bold">Đăng ký nhận tin</h5>
+                    <p class="small text-muted">Không bỏ lỡ tin tức nóng hổi nào!</p>
+                    
+                    <input type="email" id="emailInput" class="form-control mb-2" placeholder="Email của bạn (ví dụ: abc@gmail.com)">
+                    <div id="errorText" class="text-danger small text-start mb-2" style="display: none;"></div>
+                    
+                    <button type="button" id="btnSubscribe" class="btn btn-dark w-100">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="bg-dark text-white py-4 mt-auto text-center"><p>&copy; 2026 BMF News.</p></footer>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-3">
+                <div class="modal-body">
+                    <div class="mb-3 text-success">
+                        <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+                    </div>
+                    <h4 class="fw-bold">Đăng ký thành công!</h4>
+                    <p class="text-muted">Chúng tôi sẽ gửi tin tức mới nhất vào email của bạn.</p>
+                    <button type="button" class="btn btn-dark px-4" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('btnSubscribe').addEventListener('click', function() {
+            // 1. Lấy các phần tử cần thiết
+            var emailInput = document.getElementById('emailInput');
+            var errorText = document.getElementById('errorText');
+            var email = emailInput.value.trim();
+
+            // 2. Định nghĩa khuôn mẫu Email (Regex)
+            // Giải thích: Phải có chữ trước @, có @, có chữ sau @, có dấu chấm, và có đuôi tên miền
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // 3. Reset trạng thái lỗi (xóa lỗi cũ nếu có)
+            emailInput.classList.remove('is-invalid');
+            errorText.style.display = 'none';
+
+            // 4. Kiểm tra điều kiện
+            if (email === "") {
+                // Lỗi: Để trống
+                emailInput.classList.add('is-invalid'); // Thêm viền đỏ
+                errorText.innerText = "Vui lòng không để trống email!";
+                errorText.style.display = 'block';
+                emailInput.focus();
+                return;
+            } 
+            
+            if (!emailPattern.test(email)) {
+                // Lỗi: Sai định dạng
+                emailInput.classList.add('is-invalid'); // Thêm viền đỏ
+                errorText.innerText = "Email không hợp lệ (Ví dụ đúng: ten@gmail.com)";
+                errorText.style.display = 'block';
+                emailInput.focus();
+                return;
+            }
+
+            // 5. Nếu mọi thứ OK -> Hiện Modal thành công
+            var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+            myModal.show();
+
+            // Xóa nội dung ô input sau khi xong
+            emailInput.value = "";
+        });
+
+        // Tăng trải nghiệm: Khi người dùng bắt đầu gõ lại thì tự động xóa báo lỗi
+        document.getElementById('emailInput').addEventListener('input', function() {
+            this.classList.remove('is-invalid');
+            document.getElementById('errorText').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

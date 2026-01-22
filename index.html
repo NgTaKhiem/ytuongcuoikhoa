@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMF News - Badminton Fan Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --bwf-red: #da291c;
+            --bwf-dark: #212529;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+        }
+        .nav-link {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            color: var(--bwf-red) !important;
+        }
+        
+        .logo-box {
+            background-color: var(--bwf-dark);
+            padding: 8px 15px;
+            border-radius: 8px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+            border-bottom: 3px solid var(--bwf-red); 
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            height: 400px;
+            background-color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .news-card {
+            cursor: pointer; 
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; 
+            border-color: var(--bwf-red) !important; 
+        }
+
+        .section-title {
+            border-left: 5px solid var(--bwf-red);
+            padding-left: 15px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .ranking-table th { background-color: var(--bwf-dark); color: white; }
+        .hidden-row { display: none; }
+        
+        .modal-header { background-color: var(--bwf-red); color: white; }
+        .modal-hook { font-size: 1.2rem; font-weight: bold; color: var(--bwf-red); margin-bottom: 1rem; font-style: italic; }
+        .flag-icon { width: 24px; border-radius: 2px; margin-right: 8px; box-shadow: 0 0 2px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-dark text-white py-1">
+        <div class="container-fluid d-flex justify-content-end align-items-center font-monospace" style="font-size: 0.8rem;">
+            <span class="me-3">Fanpage Cầu Lông Việt Nam</span>
+            <a href="https://www.facebook.com/profile.php?id=61583386040483" class="text-white text-decoration-none me-3"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61583386040483" class="text-white text-decoration-none"><i class="bi bi-youtube"></i></a>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-2">
+        <div class="container-fluid px-2 px-lg-3"> 
+            <a class="navbar-brand d-flex align-items-center logo-box ms-lg-3" href="index.html">
+                <div class="me-2">
+                    <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#da291c" />
+                        <circle cx="50" cy="50" r="44" stroke="white" stroke-width="2"/>
+                        <g transform="rotate(-45, 50, 50)">
+                            <path d="M42 65 C42 70 58 70 58 65 L56 55 L44 55 Z" fill="white"/>
+                            <path d="M44 55 L35 25 L48 35 L50 20 L52 35 L65 25 L56 55 Z" fill="white"/>
+                        </g>
+                        <path d="M10 60 L30 65" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M5 50 L25 50" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+                
+                <div style="line-height: 1;">
+                    <span class="d-block" style="font-family: Arial, sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; color: white; font-style: italic;">
+                        BMF<span style="color: #da291c;">NEWS</span>
+                    </span>
+                    <span class="d-block text-uppercase fw-bold" style="font-size: 0.6rem; letter-spacing: 2px; color: #adb5bd; margin-top: 2px;">
+                        Badminton World
+                    </span>
+                </div>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="tintuc.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="giaidau.html">Giải Đấu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="xephang.html">Rankings</a></li>
+                    
+                    <li class="nav-item">
+                        <a class="btn btn-danger btn-sm rounded-pill px-3 ms-2 text-uppercase fw-bold shadow-sm" href="https://bwfbadminton.com/calendar/">Live Score</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0" id="auth-container">
+    <div class="d-flex gap-2">
+        <a href="login.html" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">Đăng Nhập</a>
+        <a href="register.html" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold">Đăng Ký</a>
+    </div>
+</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active hero-section">
+                <img src="picture\Screenshot 2025-12-14 094353.png" class="hero-img" alt="Badminton">
+                <div class="carousel-caption d-none d-md-block text-start">
+                    <h2 class="display-4 fw-bold">Giải Vô Địch Thế Giới 2025</h2>
+                    <p class="fs-5">Cập nhật tin tức nóng hổi nhất từ các tay vợt hàng đầu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container my-5">
+        <div class="row">
+            
+            <div class="col-lg-8">
+                <h3 class="section-title">Tin Mới Nhất</h3>
+                
+                <div class="card mb-4 border-0 shadow-sm news-card" data-bs-toggle="modal" data-bs-target="#newsModal1">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <img src="picture\images.jpg" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="...">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">Kết quả chung kết Vietnam Open 2025</h5>
+                                <p class="card-text text-muted">Hai tay vợt đôi nam Đình Hoàng và Đình Mạnh đã làm nên lịch sử khi trở thành bộ đôi đầu tiên của Việt Nam đến tứ kết Vietnam Open.</p>
+                                <p class="card-text"><small class="text-body-secondary">Cập nhật 3 tháng trước</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container my-5">
+    <h3 class="section-title">Dữ liệu Cầu lông Hệ thống</h3>
+    <div class="card border-0 shadow-sm p-4">
+        <button id="loadData" class="btn btn-danger fw-bold mb-3">
+            <i class="bi bi-arrow-clockwise"></i> CẬP NHẬT DỮ LIỆU MỚI
+        </button>
+        
+        <ul id="userList" class="list-group list-group-flush">
+            <li class="list-group-item text-muted">Nhấn nút để tải dữ liệu...</li>
+        </ul>
+    </div>
+</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-0 shadow-sm news-card" data-bs-toggle="modal" data-bs-target="#newsModal2">
+                            <img src="picture/giai-cau-long-bat-hung-the-gioi_1714007864.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h6 class="fw-bold">Các giải đấu sắp tổ chức</h6>
+                                <p class="card-text small">Cứ đến cuối năm các tay vợt hàng đầu thế giới đều góp mặt tại giải đấu mang tính bước ngoặt World Tour Finals</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 border-0 shadow-sm news-card" data-bs-toggle="modal" data-bs-target="#newsModal3">
+                            <img src="picture/anhvdv.jpg" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h6 class="fw-bold">Góc chia sẻ</h6>
+                                <p class="card-text small">Trần Đình Mạnh chia sẻ về khoảnh khắc làm nên lịch sử cho cầu lông Việt Nam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                        <span>BWF Rankings (Top 5)</span>
+                        <i class="bi bi-trophy-fill text-warning"></i>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong class="text-danger me-2">1</strong> Shi Yu Qi</span> 
+                            <span class="badge bg-secondary">CHN</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong class="text-dark me-2">2</strong> Viktor Axelsen</span> 
+                            <span class="badge bg-secondary">DEN</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong class="text-dark me-2">3</strong> Anders Antonsen</span> 
+                            <span class="badge bg-secondary">DEN</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong class="text-dark me-2">4</strong> Kodai Naraoka</span> 
+                            <span class="badge bg-secondary">JPN</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong class="text-dark me-2">5</strong> Jonatan Christie</span> 
+                            <span class="badge bg-secondary">INA</span>
+                        </li>
+                    </ul>
+                    <div class="card-footer bg-white text-center">
+                        <button class="btn btn-outline-danger btn-sm w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#rankingModal">
+                            XEM CHI TIẾT (TOP 100)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card bg-danger text-white text-center p-4 mb-3">
+                    <h4>NEXT TOURNAMENT</h4>
+                    <h2 class="fw-bold">ALL ENGLAND</h2>
+                    <p>14 - 19 MARCH</p>
+                    <a href="giaidau.html" class="btn btn-light fw-bold text-danger w-100 shadow-sm">MUA VÉ NGAY</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rankingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable"> 
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">BẢNG XẾP HẠNG THẾ GIỚI - TUẦN 50 (14/12/2025)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <table class="table table-striped table-hover ranking-table mb-0 w-100">
+                        <thead class="sticky-top bg-dark text-white">
+                            <tr>
+                                <th class="text-center p-3">Hạng</th>
+                                <th>Vận Động Viên</th>
+                                <th>Quốc Gia</th>
+                                <th class="text-center">Giải đã đấu</th>
+                                <th class="text-center">Thắng/Thua</th>
+                                <th class="text-end pe-4">Điểm Số</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody">
+                            <tr><td class="text-center fw-bold text-danger">1</td><td class="fw-bold">Shi Yu Qi</td><td><img src="https://flagcdn.com/cn.svg" class="flag-icon"> China</td><td class="text-center">18</td><td class="text-center text-success">45 - 8</td><td class="text-end pe-4 fw-bold">103,500</td></tr>
+                            <tr><td class="text-center fw-bold">2</td><td class="fw-bold">Viktor Axelsen</td><td><img src="https://flagcdn.com/dk.svg" class="flag-icon"> Denmark</td><td class="text-center">15</td><td class="text-center text-success">40 - 5</td><td class="text-end pe-4 fw-bold">101,200</td></tr>
+                            <tr><td class="text-center fw-bold">3</td><td class="fw-bold">Anders Antonsen</td><td><img src="https://flagcdn.com/dk.svg" class="flag-icon"> Denmark</td><td class="text-center">19</td><td class="text-center text-success">38 - 10</td><td class="text-end pe-4 fw-bold">89,400</td></tr>
+                            <tr><td class="text-center fw-bold">4</td><td class="fw-bold">Kodai Naraoka</td><td><img src="https://flagcdn.com/jp.svg" class="flag-icon"> Japan</td><td class="text-center">21</td><td class="text-center text-success">42 - 15</td><td class="text-end pe-4 fw-bold">86,100</td></tr>
+                            <tr><td class="text-center fw-bold">5</td><td class="fw-bold">Jonatan Christie</td><td><img src="https://flagcdn.com/id.svg" class="flag-icon"> Indonesia</td><td class="text-center">17</td><td class="text-center text-success">35 - 12</td><td class="text-end pe-4 fw-bold">84,500</td></tr>
+                            <tr><td class="text-center fw-bold">6</td><td class="fw-bold">Li Shi Feng</td><td><img src="https://flagcdn.com/cn.svg" class="flag-icon"> China</td><td class="text-center">20</td><td class="text-center text-success">37 - 14</td><td class="text-end pe-4 fw-bold">81,200</td></tr>
+                            <tr><td class="text-center fw-bold">7</td><td class="fw-bold">Kunlavut Vitidsarn</td><td><img src="https://flagcdn.com/th.svg" class="flag-icon"> Thailand</td><td class="text-center">16</td><td class="text-center text-success">30 - 11</td><td class="text-end pe-4 fw-bold">79,800</td></tr>
+                            <tr><td class="text-center fw-bold">8</td><td class="fw-bold">Lee Zii Jia</td><td><img src="https://flagcdn.com/my.svg" class="flag-icon"> Malaysia</td><td class="text-center">22</td><td class="text-center text-success">33 - 16</td><td class="text-end pe-4 fw-bold">76,500</td></tr>
+                            <tr><td class="text-center fw-bold">9</td><td class="fw-bold">Anthony Ginting</td><td><img src="https://flagcdn.com/id.svg" class="flag-icon"> Indonesia</td><td class="text-center">18</td><td class="text-center text-success">29 - 14</td><td class="text-end pe-4 fw-bold">72,100</td></tr>
+                            <tr><td class="text-center fw-bold">10</td><td class="fw-bold">Chou Tien Chen</td><td><img src="https://flagcdn.com/tw.svg" class="flag-icon"> Chinese Taipei</td><td class="text-center">24</td><td class="text-center text-success">35 - 20</td><td class="text-end pe-4 fw-bold">69,800</td></tr>
+
+                            <tr class="hidden-row bg-light"><td colspan="6" class="text-center text-muted small">... (Các vị trí 11-61) ...</td></tr>
+                            
+                            <tr class="hidden-row table-warning">
+                                <td class="text-center fw-bold">62</td>
+                                <td class="fw-bold">Le Duc Phat</td>
+                                <td><img src="https://flagcdn.com/vn.svg" class="flag-icon"> Vietnam</td>
+                                <td class="text-center">18</td>
+                                <td class="text-center">22 - 16</td>
+                                <td class="text-end pe-4">32,100</td>
+                            </tr>
+                            <tr class="hidden-row table-warning">
+                                <td class="text-center fw-bold">75</td>
+                                <td class="fw-bold">Nguyen Hai Dang</td>
+                                <td><img src="https://flagcdn.com/vn.svg" class="flag-icon"> Vietnam</td>
+                                <td class="text-center">20</td>
+                                <td class="text-center">19 - 19</td>
+                                <td class="text-end pe-4">28,500</td>
+                            </tr>
+
+                            <tr class="hidden-row"><td class="text-center fw-bold">100</td><td>Kiran George</td><td><img src="https://flagcdn.com/in.svg" class="flag-icon"> India</td><td class="text-center">15</td><td class="text-center">12 - 12</td><td class="text-end pe-4">19,200</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer justify-content-center bg-light">
+                    <button class="btn btn-dark fw-bold px-5" id="toggleRankBtn" onclick="toggleRows()">
+                        <i class="bi bi-chevron-down me-2"></i> Xem Top 10
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="newsModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Tiêu điểm: Vietnam Open 2025</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="picture\ch7t7279-17576000040731731083282.jpg" class="img-fluid rounded mb-3" alt="Banner">
+                    <div class="modal-hook">"Màn rượt đuổi tỷ số nghẹt thở đến giây phút cuối cùng!"</div>
+                    <p>Chiều 11-9, cặp đôi Nguyễn Đình Hoàng - Trần Đình Mạnh (hạng 96 thế giới) đã tạo nên bất ngờ lớn tại nội dung đôi nam Giải Super 100 - Vietnam Open 2025 khi đánh bại hạt giống số 6 chỉ sau hai ván đấu. Giành quyền vào tứ kết Vietnam Open 2025, Hoàng và Mạnh tạo nên cột mốc lịch sử khi thành đôi nam đầu tiên vào vòng đấu này trong lịch sử của giải.
+
+Sau chiến thắng nhọc nhằn ở vòng 1 (10-9), đôi nam số 1 Việt Nam tiếp tục bùng nổ thi đấu quyết liệt trước bộ đôi người Đài Bắc Trung Hoa, Su Ching-Heng và Wu Guan-Xun (hạng 71 thế giới).
+
+Set 1 chứng kiến màn rượt đuổi kịch tính khi hai bên liên tục giằng co từng điểm, khiến bầu không khí tại nhà thi đấu Nguyễn Du (TP HCM) trở nên sôi sục. Giữa set, Hoàng và Mạnh bứt lên với chuỗi 4 điểm để dẫn 11-7 tạo lợi thế lớn để chạm match point đầu tiên.
+
+Đình Hoàng, Đình Mạnh làm nên lịch sử ở Vietnam Open
+Nỗ lực của đôi nam Đài Bắc Trung Hoa giúp họ cứu liền 2 set point, nhưng vẫn phải gác vợt ở tỉ số 20-22.
+Sang set 2, kịch bản căng thẳng tiếp tục lặp lại khi khoảng cách điểm số luôn sít sao. Trong sự cổ vũ cuồng nhiệt của khán giả nhà, Hoàng và Mạnh thi đấu đầy bản lĩnh, khép lại trận đấu bằng chiến thắng nghẹt thở 24-22, chính thức giành quyền đi tiếp vào tứ kết.
+
+Đình Hoàng, Đình Mạnh làm nên lịch sử ở Vietnam Open 
+
+Bên cạnh đó, bất ngờ ở cùng nhánh đấu của Hoàng - Mạnh cũng xảy ra. Hạt giống số 1 từ Đài Bắc Trung Hoa, He Zhi-Wei và Huang Jui-Hsuan (hạng 37 thế giới) đã ngã ngựa trước hai người đồng hương Chen Sheng-Fa và Lu Chen (hạng 147) cùng trong 2 set đấu.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <a href="tintuc.html" class="btn btn-danger fw-bold">XEM CHI TIẾT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="newsModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body"><h5 class="fw-bold mb-3">Lịch Thi Đấu</h5><p>Chi tiết các trận đấu vòng loại...</p></div><div class="modal-footer"><a href="giaidau.html" class="btn btn-danger w-100">XEM LỊCH ĐẦY ĐỦ</a></div></div></div>
+    </div>
+    <div class="modal fade" id="newsModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-body"><h5 class="fw-bold mb-3">Phỏng Vấn</h5><p>Nói là ngoài sức tưởng tượng là bởi, Đình Mạnh và Đình Hoàng là cặp đôi không được đánh giá cao tại giải đấu này, phải thi đấu từ vòng loại để giành quyền vào vòng chung kết.
+
+Thế nhưng từ một cặp đôi chỉ được xem là "lót đường", hai tay vợt này liên tiếp gây sốc khi đánh bại nhiều đối thủ mạnh để giành quyền vào chơi trận chung kết với cặp đôi hạt giống số 4 của Nhật Bản là Kazuki Shibata - Naoki Yamada (hạng 80 thế giới, trong khi Đình Mạnh - Đình Hoàng xếp hạng 139 thế giới).</p></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button></div></div></div>
+    </div>
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2024 BMF News. All rights reserved.</p>
+            <p class="small text-white-50">Thiết kế theo phong cách BWF</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleRows() {
+            const hiddenRows = document.querySelectorAll('.hidden-row');
+            const btn = document.getElementById('toggleRankBtn');
+            const isHidden = btn.innerText.includes('Xem');
+
+            hiddenRows.forEach(row => {
+                row.style.display = isHidden ? 'table-row' : 'none';
+            });
+
+            if (isHidden) {
+                btn.innerHTML = '<i class="bi bi-chevron-up me-2"></i> Thu gọn';
+                btn.classList.replace('btn-dark', 'btn-outline-dark');
+            } else {
+                btn.innerHTML = '<i class="bi bi-chevron-down me-2"></i> Xem Top 100';
+                btn.classList.replace('btn-outline-dark', 'btn-dark');
+            }
+        }
+    </script>
+    <script src="./script/config.js"></script>
+</body>
+</html>

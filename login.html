@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - BMF News</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --bwf-red: #da291c; --bwf-dark: #212529; }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+        .logo-box { background-color: var(--bwf-dark); padding: 8px 15px; border-radius: 8px; border-bottom: 3px solid var(--bwf-red); }
+        .nav-link { font-weight: 600; text-transform: uppercase; font-size: 0.9rem; }
+        .nav-link:hover { color: var(--bwf-red) !important; }
+        
+        /* Login Specific Styles */
+        .auth-card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .auth-header { background-color: var(--bwf-dark); color: white; padding: 30px; text-align: center; position: relative; }
+        .auth-header::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background-color: var(--bwf-red); }
+        .btn-bwf-red { background-color: var(--bwf-red); color: white; border: none; font-weight: bold; }
+        .btn-bwf-red:hover { background-color: #b01f14; color: white; }
+        .form-control:focus { border-color: var(--bwf-red); box-shadow: 0 0 0 0.25rem rgba(218, 41, 28, 0.25); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-2">
+        <div class="container-fluid px-2 px-lg-3"> 
+             <a class="navbar-brand d-flex align-items-center logo-box ms-lg-3" href="index.html">
+                <div class="me-2">
+                    <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="48" fill="#da291c" />
+                        <circle cx="50" cy="50" r="44" stroke="white" stroke-width="2"/>
+                        <g transform="rotate(-45, 50, 50)">
+                            <path d="M42 65 C42 70 58 70 58 65 L56 55 L44 55 Z" fill="white"/>
+                            <path d="M44 55 L35 25 L48 35 L50 20 L52 35 L65 25 L56 55 Z" fill="white"/>
+                        </g>
+                        <path d="M10 60 L30 65" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M5 50 L25 50" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                    </svg>
+                </div>
+                
+                <div style="line-height: 1;">
+                    <span class="d-block" style="font-family: Arial, sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; color: white; font-style: italic;">
+                        BMF<span style="color: #da291c;">NEWS</span>
+                    </span>
+                    <span class="d-block text-uppercase fw-bold" style="font-size: 0.6rem; letter-spacing: 2px; color: #adb5bd; margin-top: 2px;">
+                        Badminton World
+                    </span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tintuc.html">Tin Tức</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="login.html">Đăng Nhập</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="card auth-card col-lg-5 col-md-8">
+            <div class="auth-header">
+                <h3 class="fw-bold mb-0">CHÀO MỪNG TRỞ LẠI</h3>
+                <small class="text-white-50">Đăng nhập để bình luận và theo dõi tin tức</small>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form>
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                        <label for="floatingInput">Địa chỉ Email</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                        <label for="floatingPassword">Mật khẩu</label>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label small" for="rememberMe">Ghi nhớ đăng nhập</label>
+                        </div>
+                        <a href="#" class="text-decoration-none small text-danger fw-bold">Quên mật khẩu?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-bwf-red w-100 py-2 fs-5 text-uppercase rounded-pill shadow-sm">Đăng Nhập</button>
+                    
+                    <div class="text-center my-3 text-muted small">hoặc đăng nhập bằng</div>
+                    
+                    <div class="d-flex gap-2 justify-content-center mb-4">
+                        <button type="button" class="btn btn-outline-dark col-5"><i class="bi bi-google me-2"></i>Google</button>
+                        <button type="button" class="btn btn-outline-primary col-5"><i class="bi bi-facebook me-2"></i>Facebook</button>
+                    </div>
+
+                    <div class="text-center">
+                        <span class="text-muted">Chưa có tài khoản? </span>
+                        <a href="register.html" class="text-danger fw-bold text-decoration-none">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2024 BMF News. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Bắt sự kiện khi bấm nút Đăng Nhập
+    document.querySelector('form').addEventListener('submit', function(e) {
+        e.preventDefault(); // Ngăn form load lại trang
+        
+        // Giả lập lấy tên từ Email (Ví dụ: tuannm@gmail.com -> Tên là "Tuan")
+        const email = document.getElementById('floatingInput').value;
+        let name = "Người dùng";
+        
+        if(email) {
+            // Lấy phần tên trước @ và viết hoa chữ cái đầu
+            let tempName = email.split('@')[0]; 
+            name = tempName.charAt(0).toUpperCase() + tempName.slice(1);
+        } else {
+            alert("Vui lòng nhập Email để test!");
+            return;
+        }
+
+        // Gọi hàm từ config.js để lưu trạng thái đăng nhập
+        simulateLogin(email, name);
+
+        alert("Đăng nhập thành công! Chuyển về trang chủ...");
+        window.location.href = 'index.html';
+    });
+</script>
+</body>
+</html>
